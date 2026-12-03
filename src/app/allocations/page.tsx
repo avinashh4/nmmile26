@@ -27,7 +27,7 @@ export default function AllocationsPage() {
 
       <Container>
         {released.length > 0 && (
-          <div className="mb-14">
+          <div className="fade-up mb-14" style={{ ["--d" as string]: "0.45s" }}>
             <p className="text-sm font-semibold text-ink-3">Just your council</p>
             <div className="mt-4 flex flex-wrap gap-3">
               {released.map((c) => (
@@ -52,9 +52,11 @@ export default function AllocationsPage() {
         )}
 
         {pdf ? (
-          <PdfViewer src={pdf} fileName={`${site.shortName}${site.edition.replace("'", "")}-allocations.pdf`} label="All council allocations PDF" />
+          <div className="fade-up" style={{ ["--d" as string]: "0.6s" }}>
+            <PdfViewer src={pdf} fileName={`${site.shortName}${site.edition.replace("'", "")}-allocations.pdf`} label="All council allocations PDF" />
+          </div>
         ) : (
-          <div className="rounded-2xl border-2 border-dashed hairline p-10">
+          <div className="fade-up rounded-2xl border-2 border-dashed hairline p-10" style={{ ["--d" as string]: "0.6s" }}>
             <span className="stamp text-laurel">Not yet released</span>
             <p className="display mt-6 text-4xl sm:text-5xl">Allocations will be published here.</p>
             <p className="mt-4 text-lg text-ink-2">

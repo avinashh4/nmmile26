@@ -276,6 +276,20 @@ details[open]::details-content {
   block-size: auto;
 }
 
+/* Announcement ticker: two identical halves slide left forever; pauses on hover */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker 40s linear infinite;
+}
+.group:hover .ticker-track,
+.group:focus-visible .ticker-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -27,6 +27,13 @@ export const site = {
   // Combined allocations PDF (every council) shown on /allocations. Set to null to hide the page's PDF.
   // Each council's own PDF is set in councils.ts.
   allocations: "/allocations/all.pdf" as string | null,
+  // Scrolling ticker across the top of every page. Set to null to remove it.
+  // messages scroll past in a loop; cta is the button on the right; the whole bar links to href.
+  announcement: {
+    messages: ["Allocations are out now", "Find your council"],
+    cta: "Find your seat",
+    href: "/allocations",
+  } as { messages: string[]; cta: string; href: string } | null,
   email: "nmmile.bh@gmail.com",
   instagram: "https://www.instagram.com/nmmile.bh/",
   theme: {
