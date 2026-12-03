@@ -11,6 +11,7 @@ export type Council = {
   agenda: string[]; // leave empty until topics are released
   chairs: { name: string; role: string }[];
   guideUrl?: string; // study guide PDF, e.g. "/guides/astra.pdf"
+  allocations?: string; // allocations PDF in /public, e.g. "/allocations/astra.pdf"; leave out until released
   blurb?: string; // one line about the committee; leave out until confirmed
 };
 
@@ -22,6 +23,7 @@ export const councils: Council[] = [
     name: "Financial Innovation & Exchange",
     color: "#2E5E5A",
     logo: "/councils/finex.webp",
+    allocations: "/allocations/finex.pdf",
     agenda: [],
     chairs: [],
   },
@@ -31,6 +33,7 @@ export const councils: Council[] = [
     name: "Alliance for Space Technology, Resources, and Authority",
     color: "#2B3A7A",
     logo: "/councils/astra.webp",
+    allocations: "/allocations/astra.pdf",
     agenda: [],
     chairs: [],
   },
@@ -40,6 +43,7 @@ export const councils: Council[] = [
     name: "Judicial Union for Rights, Integrity, and Statutes",
     color: "#1B1A17",
     logo: "/councils/juris.webp",
+    allocations: "/allocations/juris.pdf",
     agenda: [],
     chairs: [],
   },
@@ -49,6 +53,7 @@ export const councils: Council[] = [
     name: "Network for Entertainment, Xtreme Media, and Universal Streaming",
     color: "#A2326B",
     logo: "/councils/nexus.webp",
+    allocations: "/allocations/nexus.pdf",
     agenda: [],
     chairs: [],
   },
@@ -58,6 +63,7 @@ export const councils: Council[] = [
     name: "The Environmental Research and Resource Alliance",
     color: "#5C7F3A",
     logo: "/councils/terra.webp",
+    allocations: "/allocations/terra.pdf",
     agenda: [],
     chairs: [],
   },
@@ -67,6 +73,7 @@ export const councils: Council[] = [
     name: "The Truth",
     color: "#C8573A",
     logo: "/councils/veritas.webp",
+    allocations: "/allocations/veritas.pdf",
     agenda: [],
     chairs: [],
   },
@@ -76,6 +83,7 @@ export const councils: Council[] = [
     name: "Network for Opportunities, Vision, and Artificial Intelligence",
     color: "#6B4FA0",
     logo: "/councils/nova.webp",
+    allocations: "/allocations/nova.pdf",
     agenda: [],
     chairs: [],
   },
@@ -85,6 +93,7 @@ export const councils: Council[] = [
     name: "Summit for Human Integrity, Ethics, and Digital Life",
     color: "#3F6FB0",
     logo: "/councils/shield.webp",
+    allocations: "/allocations/shield.pdf",
     agenda: [],
     chairs: [],
   },
@@ -93,6 +102,7 @@ export const councils: Council[] = [
     abbr: "SPIDERVERSE",
     color: "#B3261E",
     logo: "/councils/spiderverse.webp",
+    allocations: "/allocations/spiderverse.pdf",
     agenda: [],
     chairs: [],
   },
@@ -101,6 +111,7 @@ export const councils: Council[] = [
     abbr: "ODYSSEY",
     color: "#B08D4A",
     logo: "/councils/odyssey.webp",
+    allocations: "/allocations/odyssey.pdf",
     agenda: [],
     chairs: [],
   },
@@ -109,6 +120,7 @@ export const councils: Council[] = [
     abbr: "FIFA",
     color: "#1F7A8C",
     logo: "/councils/fifa.webp",
+    allocations: "/allocations/fifa.pdf",
     agenda: [],
     chairs: [],
   },

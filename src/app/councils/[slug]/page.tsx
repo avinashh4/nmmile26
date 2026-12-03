@@ -56,6 +56,15 @@ export default async function CouncilPage({ params }: PageProps<"/councils/[slug
                 </p>
               )}
               {c.blurb && <p className="mt-6 max-w-xl text-xl text-paper/85">{c.blurb}</p>}
+              {c.allocations && (
+                <Link
+                  href={`/councils/${c.slug}/allocations`}
+                  className="group mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-paper px-6 font-semibold text-ink shadow-[inset_0_-3px_0_rgb(0_0_0/.12)] transition-transform hover:-translate-y-0.5"
+                >
+                  View allocations
+                  <span className="transition-transform group-hover:translate-x-0.5">→</span>
+                </Link>
+              )}
             </div>
             {c.logo && (
               <div className="relative order-first aspect-square w-40 overflow-hidden rounded-full ring-8 ring-paper/90 shadow-[0_30px_60px_-30px_rgb(0_0_0/.6)] sm:w-56 md:order-none md:w-72 lg:w-80">
@@ -108,10 +117,33 @@ export default async function CouncilPage({ params }: PageProps<"/councils/[slug
               <p className="mt-6 text-lg text-ink-2">Not yet published.</p>
             )}
           </div>
+
+          <div className="mt-16">
+            <Clause n="3">Allocations</Clause>
+            {c.allocations ? (
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href={`/councils/${c.slug}/allocations`}
+                  className="inline-flex h-12 items-center rounded-full bg-ink px-6 font-semibold text-paper hover:bg-laurel"
+                >
+                  View allocations
+                </Link>
+                <a
+                  href={c.allocations}
+                  download={`${c.abbr}-allocations.pdf`}
+                  className="inline-flex h-12 items-center rounded-full border-2 border-ink px-6 font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+                >
+                  Download PDF
+                </a>
+              </div>
+            ) : (
+              <p className="mt-6 text-lg text-ink-2">Allocations coming soon.</p>
+            )}
+          </div>
         </div>
 
         <aside>
-          <Clause n="3">Your chairs</Clause>
+          <Clause n="4">Your chairs</Clause>
           <div className="mt-8 space-y-4">
             {(c.chairs.length ? c.chairs : [{ name: "To be announced", role: "Chair" }, { name: "To be announced", role: "Co-chair" }]).map(
               (ch, k) => (

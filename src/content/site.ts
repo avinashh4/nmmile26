@@ -24,6 +24,9 @@ export const site = {
     security: "https://docs.google.com/forms/d/e/1FAIpQLSdUjdXkSXu2BWAzB0M0qI24vFjSQbOVNx12qmWXt1v8H1C7FA/viewform" as string,
     runner: "https://docs.google.com/forms/d/e/1FAIpQLSdzzCLUm9aaAFv5DYyIuTFieK22UZ4IpiMlz3p7AeNvRw176A/viewform" as string,
   },
+  // Combined allocations PDF (every council) shown on /allocations. Set to null to hide the page's PDF.
+  // Each council's own PDF is set in councils.ts.
+  allocations: "/allocations/all.pdf" as string | null,
   email: "nmmile.bh@gmail.com",
   instagram: "https://www.instagram.com/nmmile.bh/",
   theme: {
@@ -123,6 +126,7 @@ export const faqs = [
 
 export const nav = [
   { href: "/councils", label: "Councils" },
+  { href: "/allocations", label: "Allocations" },
   { href: "/secretariat", label: "Secretariat" },
   { href: "/schedule", label: "Schedule" },
   { href: "/gallery", label: "Gallery" },

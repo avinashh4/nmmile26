@@ -51,7 +51,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {nav.map((n) => {
             const active = pathname.startsWith(n.href);
             return (
@@ -73,7 +73,7 @@ export function Header() {
         </nav>
 
         <button
-          className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink/15 md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink/15 lg:hidden"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-label="Menu"
@@ -90,7 +90,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="border-t-2 hairline px-4 pt-2 pb-6 md:hidden" aria-label="Mobile">
+        <nav className="border-t-2 hairline px-4 pt-2 pb-6 lg:hidden" aria-label="Mobile">
           {nav.map((n) => (
             <Link
               key={n.href}
