@@ -20,6 +20,7 @@ export function CouncilCard({ council, index }: { council: Council; index: numbe
         >
           <div className="flex items-center justify-between text-sm font-medium text-paper/70">
             <span>Council {String(index + 1).padStart(2, "0")}</span>
+            {council.level && <span className="rounded-full bg-paper/90 px-2.5 py-0.5 text-xs font-semibold text-ink">{council.level}</span>}
           </div>
           {council.logo && (
             <div className="relative mx-auto mt-4 aspect-square w-full max-w-[210px] overflow-hidden rounded-full ring-4 ring-paper/90">
@@ -43,7 +44,11 @@ export function CouncilCard({ council, index }: { council: Council; index: numbe
       </div>
       {council.blurb && <p className="mt-4 text-ink-2 transition-colors group-hover:text-ink">{council.blurb}</p>}
       <p className="mt-4 text-sm font-semibold text-ink">
-        {council.agenda.length ? `${council.agenda.length} agenda items` : "Agenda to be announced"}
+        {council.agendaKind === "scenario" && council.agenda.length
+          ? "Scenario released"
+          : council.agenda.length
+            ? `${council.agenda.length} ${council.agenda.length === 1 ? "agenda" : "agendas"} released`
+            : "Agenda to be announced"}
         <span className="ml-1 inline-block transition-transform group-hover:translate-x-1">→</span>
       </p>
     </Link>

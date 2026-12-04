@@ -46,6 +46,7 @@ export default async function CouncilPage({ params }: PageProps<"/councils/[slug
             <div className="min-w-0">
               <p className="font-medium text-paper/70">
                 Council {String(i + 1).padStart(2, "0")} of {councils.length}
+                {c.level && <span className="ml-3 rounded-full bg-paper px-3 py-1 text-sm font-semibold text-ink">{c.level} council</span>}
               </p>
               <h1 className="display mt-3 text-[clamp(4rem,13vw,11rem)] break-words">
                 <Letters text={c.abbr} />
@@ -78,15 +79,15 @@ export default async function CouncilPage({ params }: PageProps<"/councils/[slug
 
       <Container className="grid gap-16 py-20 lg:grid-cols-[1.3fr_0.7fr]">
         <div>
-          <Clause n="1">Agenda</Clause>
+          <Clause n="1">{c.agendaKind === "scenario" ? "Scenario" : "Agenda"}</Clause>
           {c.agenda.length ? (
-            <ol className="mt-8 space-y-6">
+            <ol className="mt-8 space-y-8">
               {c.agenda.map((a, k) => (
-                <li key={a} className="grid grid-cols-[3rem_1fr] gap-4 border-b-2 hairline pb-6">
-                  <span className="display text-4xl" style={{ color: c.color }}>
-                    {String.fromCharCode(65 + k)}.
+                <li key={a} className="border-b-2 hairline pb-8">
+                  <span className="text-sm font-semibold" style={{ color: c.color }}>
+                    {c.agendaKind === "scenario" ? "The scenario" : `Agenda ${k + 1}`}
                   </span>
-                  <span className="display text-3xl sm:text-4xl">{a}</span>
+                  <p className="display mt-2 text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.05] text-balance">{a}</p>
                 </li>
               ))}
             </ol>
