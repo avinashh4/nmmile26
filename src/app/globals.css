@@ -290,6 +290,70 @@ details[open]::details-content {
   animation-play-state: paused;
 }
 
+/* Announcement pop-up: card rises in, headline slams down, council coins pop in one by one */
+.popup[open] .popup-card {
+  animation: popup-rise 0.6s var(--ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+.popup[open]::backdrop {
+  animation: popup-fade 0.4s ease both;
+}
+@keyframes popup-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.94);
+  }
+}
+@keyframes popup-fade {
+  from {
+    opacity: 0;
+  }
+}
+.popup[open] .popup-slam {
+  animation: popup-slam 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) var(--d, 0s) both;
+}
+@keyframes popup-slam {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4em) scale(1.35) rotate(-2deg);
+  }
+}
+.popup[open] .popup-in {
+  animation: popup-in 0.6s ease var(--d, 0s) both;
+}
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.popup[open] .popup-coin {
+  animation: popup-coin 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0s) both;
+}
+@keyframes popup-coin {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+  }
+}
+.popup-rays {
+  background: repeating-conic-gradient(from 0deg, rgb(217 181 106 / 0.13) 0deg 7deg, transparent 7deg 18deg);
+  mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+  animation: popup-spin 60s linear infinite;
+}
+@keyframes popup-spin {
+  to {
+    transform: translateX(-50%) rotate(1turn);
+  }
+}
+.popup-ping {
+  animation: popup-ping 1.2s ease-in-out infinite;
+}
+@keyframes popup-ping {
+  50% {
+    opacity: 0.25;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -34,6 +34,16 @@ export const site = {
     cta: "Find your seat",
     href: "/allocations",
   } as { messages: string[]; cta: string; href: string } | null,
+  // Big pop-up shown once to every visitor (any page except the one it links to). Set to null to remove it.
+  // Bump id to show it again to people who already closed it.
+  popup: {
+    id: "allocations-2026",
+    kicker: "Just released",
+    title: ["Allocations", "are out!"],
+    body: "Every council, every company, every seat. Find out who you are representing on 11 December.",
+    cta: "See allocations",
+    href: "/allocations",
+  } as { id: string; kicker: string; title: [string, string]; body: string; cta: string; href: string } | null,
   email: "nmmile.bh@gmail.com",
   instagram: "https://www.instagram.com/nmmile.bh/",
   theme: {
