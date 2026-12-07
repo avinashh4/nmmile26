@@ -5,7 +5,7 @@ export type Member = { name: string; role: string; photo?: string };
 export const secretariat: Member[] = [
   { name: "To be announced", role: "President" },
   { name: "To be announced", role: "Vice President, Head of Operations" },
-  { name: "To be announced", role: "Vice President, Head of R&T" },
+  { name: "To be announced", role: "Vice President, Head of R&D" },
   { name: "To be announced", role: "Secretary" },
   { name: "To be announced", role: "Joint Secretary" },
 ];
