@@ -26,6 +26,7 @@ export const councils: Council[] = [
     color: "#2E5E5A",
     logo: "/councils/finex.webp",
     allocations: "/allocations/finex.pdf",
+    guideUrl: "/guides/finex.pdf",
     agenda: [
       "How Does Development Financing and Sovereign Debt Keep Struggling Economies Dependent Over Time?",
       "The Rise of Digital Currencies and Their Effect on International Banking and Financial Stability",
@@ -39,6 +40,7 @@ export const councils: Council[] = [
     color: "#2B3A7A",
     logo: "/councils/astra.webp",
     allocations: "/allocations/astra.pdf",
+    guideUrl: "/guides/astra.pdf",
     agenda: [
       "Who Controls Space Resources and How Should Space Exploration Be Governed?",
       "Strengthening Planetary Defense and the World’s Response to Threats From Space",
@@ -52,6 +54,7 @@ export const councils: Council[] = [
     color: "#1B1A17",
     logo: "/councils/juris.webp",
     allocations: "/allocations/juris.pdf",
+    guideUrl: "/guides/juris.pdf",
     agenda: [
       "The Worldwide Conflict Between Generative AI Companies and Media Production Houses Over Intellectual Property Protection",
       "How Do Interests in National Security and Economic Protectionism Contribute to Corporate Monopolization?",
@@ -65,6 +68,7 @@ export const councils: Council[] = [
     color: "#A2326B",
     logo: "/councils/nexus.webp",
     allocations: "/allocations/nexus.pdf",
+    guideUrl: "/guides/nexus.pdf",
     agenda: [
       "Unfair Revenue Distribution Between Dependent Digital Platforms and Creators",
       "The Evolving Entertainment Industry and Reforming Restrictions on Streaming Platform Revenue",
@@ -78,6 +82,7 @@ export const councils: Council[] = [
     color: "#5C7F3A",
     logo: "/councils/terra.webp",
     allocations: "/allocations/terra.pdf",
+    guideUrl: "/guides/terra.pdf",
     level: "Junior",
     agenda: [
       "Should Corporations Be Held Accountable for Their Environmental Neglect and Sustainability Claims?",
@@ -92,6 +97,7 @@ export const councils: Council[] = [
     color: "#C8573A",
     logo: "/councils/veritas.webp",
     allocations: "/allocations/veritas.pdf",
+    guideUrl: "/guides/veritas.pdf",
     agendaKind: "scenario",
     agenda: [
       "Global-Zero: Control of Satellite Electricity and Communication by the ZIPHERS",
@@ -105,6 +111,7 @@ export const councils: Council[] = [
     color: "#6B4FA0",
     logo: "/councils/nova.webp",
     allocations: "/allocations/nova.pdf",
+    guideUrl: "/guides/nova.pdf",
     level: "Junior",
     agenda: [
       "The Increasing Role of AI on the General Workforce and Its Implications",
@@ -119,6 +126,7 @@ export const councils: Council[] = [
     color: "#3F6FB0",
     logo: "/councils/shield.webp",
     allocations: "/allocations/shield.pdf",
+    guideUrl: "/guides/shield.pdf",
     agenda: [
       "Platform Accountability in Preserving Minor Protection and Digital Freedom",
       "The Balance Between National Security Through Government Surveillance and Individual Digital Privacy",
@@ -131,6 +139,7 @@ export const councils: Council[] = [
     color: "#B3261E",
     logo: "/councils/spiderverse.webp",
     allocations: "/allocations/spiderverse.pdf",
+    guideUrl: "/guides/spiderverse.pdf",
     agendaKind: "scenario",
     agenda: [
       "Save One, Risk Them All: Weighing the Limits of Intervention Against the Merging Universes the Spider Society Must Now Contain",
@@ -143,6 +152,7 @@ export const councils: Council[] = [
     color: "#B08D4A",
     logo: "/councils/odyssey.webp",
     allocations: "/allocations/odyssey.pdf",
+    guideUrl: "/guides/odyssey.pdf",
     agendaKind: "scenario",
     agenda: [
       "The Legacy of the Trojan War: Was the War on Troy Worth What Ithaca Lost, and Can a Kingdom Stay Loyal to a King That Never Came Back?",

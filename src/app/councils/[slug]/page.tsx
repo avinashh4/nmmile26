@@ -108,12 +108,23 @@ export default async function CouncilPage({ params }: PageProps<"/councils/[slug
           <div className="mt-16">
             <Clause n="2">Study guide</Clause>
             {c.guideUrl ? (
-              <a
-                href={c.guideUrl}
-                className="mt-6 inline-flex h-12 items-center rounded-full bg-ink px-6 font-semibold text-paper hover:bg-laurel"
-              >
-                Download the study guide (PDF)
-              </a>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={c.guideUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-12 items-center rounded-full bg-ink px-6 font-semibold text-paper hover:bg-laurel"
+                >
+                  View study guide
+                </a>
+                <a
+                  href={c.guideUrl}
+                  download={`${c.abbr}-study-guide.pdf`}
+                  className="inline-flex h-12 items-center rounded-full border-2 border-ink px-6 font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+                >
+                  Download PDF
+                </a>
+              </div>
             ) : (
               <p className="mt-6 text-lg text-ink-2">Not yet published.</p>
             )}
