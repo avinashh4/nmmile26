@@ -141,9 +141,17 @@ export const faqs = [
   },
 ];
 
+// Delegate documents shown on /resources and in "Before you arrive" on every council page.
+// Put the PDFs in public/resources. Set a path to null to show "Coming soon" instead.
+export const resources = {
+  rulesOfProcedure: "/resources/rules-of-procedure.pdf" as string | null,
+  codeOfConduct: "/resources/code-of-conduct.pdf" as string | null,
+};
+
 export const nav = [
   { href: "/councils", label: "Councils" },
   { href: "/allocations", label: "Allocations" },
+  { href: "/resources", label: "Resources" },
   { href: "/secretariat", label: "Secretariat" },
   { href: "/schedule", label: "Schedule" },
   { href: "/gallery", label: "Gallery" },

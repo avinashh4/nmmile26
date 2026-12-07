@@ -6,7 +6,7 @@ import { registerLink } from "@/lib/registration";
 import { Letters } from "@/components/motion";
 import { Clause, Container } from "@/components/ui";
 import { councils, getCouncil } from "@/content/councils";
-import { site } from "@/content/site";
+import { resources, site } from "@/content/site";
 
 // every council is known at build time, so each page is fully prerendered
 export const ensureStatic = "navigation";
@@ -152,10 +152,46 @@ export default async function CouncilPage({ params }: PageProps<"/councils/[slug
               <p className="mt-6 text-lg text-ink-2">Allocations coming soon.</p>
             )}
           </div>
+
+          {(resources.rulesOfProcedure || resources.codeOfConduct) && (
+            <div className="mt-16">
+              <Clause n="4">Before you arrive</Clause>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl bg-ink p-5 text-paper sm:p-6">
+                <p className="min-w-[14rem] flex-1 text-lg leading-snug">
+                  Read the rules of procedure and code of conduct. They apply in every council.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  {resources.rulesOfProcedure && (
+                    <a
+                      href={resources.rulesOfProcedure}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-11 items-center rounded-full bg-[#d9b56a] px-5 font-semibold whitespace-nowrap text-ink transition-colors hover:bg-paper"
+                    >
+                      Rules of procedure
+                    </a>
+                  )}
+                  {resources.codeOfConduct && (
+                    <a
+                      href={resources.codeOfConduct}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-11 items-center rounded-full border-2 border-paper px-5 font-semibold whitespace-nowrap text-paper transition-colors hover:bg-paper hover:text-ink"
+                    >
+                      Code of conduct
+                    </a>
+                  )}
+                </div>
+              </div>
+              <Link href="/resources" className="mt-3 inline-block text-sm font-semibold text-ink-2 underline decoration-laurel decoration-2 underline-offset-4 hover:text-ink">
+                All delegate resources →
+              </Link>
+            </div>
+          )}
         </div>
 
         <aside>
-          <Clause n="4">Your chairs</Clause>
+          <Clause n="5">Your chairs</Clause>
           <div className="mt-8 space-y-4">
             {(c.chairs.length ? c.chairs : [{ name: "To be announced", role: "Chair" }, { name: "To be announced", role: "Co-chair" }]).map(
               (ch, k) => (
