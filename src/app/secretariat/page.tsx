@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Clause, Container, PageHead } from "@/components/ui";
 import { advisors, secretariat, type Member } from "@/content/secretariat";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = { title: "Secretariat" };
 
@@ -14,13 +15,13 @@ function Card({ m, i }: { m: Member; i: number }) {
         style={{ transform: `rotate(${i % 2 ? 0.6 : -0.6}deg)` }}
       >
         {m.photo ? (
-          <Image src={m.photo} alt={m.name} fill className="object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0" />
+          <Image src={m.photo} alt={m.name} fill className="object-cover" />
         ) : (
           <div className="absolute inset-0 grid place-items-center">
             <span className="display text-[9rem] text-ink/10">{tba ? "?" : m.name[0]}</span>
           </div>
         )}
-        <span className="stamp absolute top-4 left-4 bg-paper/70 text-laurel">{tba ? "Pending" : "Confirmed"}</span>
+        <span className="stamp absolute top-4 left-4 bg-paper/70 text-laurel">{tba ? "Pending" : `${site.shortName}${site.edition}`}</span>
       </div>
       <p className="display mt-5 text-3xl">{m.name}</p>
       <p className="text-ink-2">{m.role}</p>
