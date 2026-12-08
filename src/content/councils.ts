@@ -165,7 +165,7 @@ export const councils: Council[] = [
     color: "#1F7A8C",
     logo: "/councils/fifa.webp",
     allocations: "/allocations/fifa.pdf",
-    guideUrl: "/guides/fifa.pdf"
+    guideUrl: "/guides/fifa.pdf",
     agenda: [
       "A Competitive Auction Reflecting the Financial and Sporting Side of the World Football Transfer Market",
       "How Do Financial Sustainability Regulations Affect Competition and Investment in World Football?",
