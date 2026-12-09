@@ -214,7 +214,7 @@ export default function Home() {
                 </div>
                 <ul className="mt-4">
                   {d.items.map((it) => (
-                    <li key={it.time} className="grid grid-cols-[5rem_1fr] border-b hairline py-3 last:border-0">
+                    <li key={it.time} className="grid grid-cols-[7.5rem_1fr] gap-x-3 border-b hairline py-3 last:border-0">
                       <span className="font-semibold tabular-nums text-ink-3">{it.time}</span>
                       <span className="font-medium">{it.what}</span>
                     </li>

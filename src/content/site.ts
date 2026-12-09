@@ -14,7 +14,7 @@ export const site = {
   venue: "New Millennium School, Bahrain",
   // Conference dates (Bahrain time). The hero shows these with a live countdown.
   startsAt: "2026-12-11T08:00:00+03:00" as string | null,
-  endsAt: "2026-12-12T17:00:00+03:00" as string | null,
+  endsAt: "2026-12-12T18:00:00+03:00" as string | null,
   days: 2,
   // Registration form for each role (Google Form, Tally, etc.).
   // Leave a link empty and its button says "Notify me" and opens an email instead.
@@ -95,10 +95,46 @@ export const reasons = [
   },
 ];
 
-// The programme. While this list is empty the site shows "Schedule coming soon".
-// Fill it in like this when timings are confirmed:
-//   { day: "Day one", items: [{ time: "08:00", what: "Opening ceremony" }, ...] },
-export const schedule: { day: string; items: { time: string; what: string }[] }[] = [];
+// The programme, from the official itinerary. While this list is empty the site shows "Schedule coming soon".
+// kind sets the colour on the timeline: ceremony (highlighted), session, meal, break, logistics.
+export type ScheduleKind = "ceremony" | "session" | "meal" | "break" | "logistics";
+export const schedule: { day: string; date: string; items: { time: string; what: string; kind: ScheduleKind }[] }[] = [
+  {
+    day: "Day one",
+    date: "Friday, 11 December",
+    items: [
+      { time: "8:00 AM", what: "Registration", kind: "logistics" },
+      { time: "8:45 AM", what: "Opening ceremony", kind: "ceremony" },
+      { time: "9:45 AM", what: "Breakfast (in council)", kind: "meal" },
+      { time: "10:00 AM", what: "Roll call · Council session 1", kind: "session" },
+      { time: "12:00–1:00 PM", what: "Lunch break · Batch 1", kind: "meal" },
+      { time: "1:00–2:00 PM", what: "Lunch break · Batch 2", kind: "meal" },
+      { time: "2:00 PM", what: "Council session 2", kind: "session" },
+      { time: "3:30 PM", what: "In-council break", kind: "break" },
+      { time: "4:00 PM", what: "Council session 3", kind: "session" },
+      { time: "5:00 PM", what: "Dispersal", kind: "logistics" },
+    ],
+  },
+  {
+    day: "Day two",
+    date: "Saturday, 12 December",
+    items: [
+      { time: "8:00 AM", what: "Breakfast (in council)", kind: "meal" },
+      { time: "8:30 AM", what: "Roll call · Council session 4", kind: "session" },
+      { time: "10:30 AM", what: "In-council break", kind: "break" },
+      { time: "11:00 AM", what: "Council session 5", kind: "session" },
+      { time: "12:00–1:00 PM", what: "Lunch break · Batch 1", kind: "meal" },
+      { time: "1:00–2:00 PM", what: "Lunch break · Batch 2", kind: "meal" },
+      { time: "2:00 PM", what: "Council session 6", kind: "session" },
+      { time: "4:00 PM", what: "In-council break", kind: "break" },
+      { time: "4:30 PM", what: "Councils out of session", kind: "logistics" },
+      { time: "4:45 PM", what: "Closing ceremony", kind: "ceremony" },
+      { time: "6:00 PM", what: "Conference closes", kind: "logistics" },
+    ],
+  },
+];
+// The official itinerary as a PDF, offered for download on the schedule page. Set to null to hide the buttons.
+export const itineraryPdf = "/schedule/NMMILE26-itinerary.pdf" as string | null;
 
 // Photos from NMMUN 2023 used across the homepage. Swap files in /public/photos.
 export const photos = {
