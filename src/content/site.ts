@@ -95,39 +95,10 @@ export const reasons = [
   },
 ];
 
-// The programme, from the official itinerary. Empty the list to show "Schedule coming soon" instead.
-export const schedule: { day: string; items: { time: string; what: string }[] }[] = [
-  {
-    day: "Fri 11 Dec",
-    items: [
-      { time: "8:00 AM", what: "Registration" },
-      { time: "8:45 AM", what: "Opening ceremony" },
-      { time: "9:30 AM", what: "Breakfast (in council)" },
-      { time: "10:00 AM", what: "Roll call and council session 1" },
-      { time: "12:00-1:00 PM", what: "Lunch break (batch 1)" },
-      { time: "1:00-2:00 PM", what: "Lunch break (batch 2)" },
-      { time: "2:00 PM", what: "Council session 2" },
-      { time: "3:30 PM", what: "In-council break" },
-      { time: "4:00 PM", what: "Council session 3" },
-      { time: "5:00 PM", what: "Dispersal" },
-    ],
-  },
-  {
-    day: "Sat 12 Dec",
-    items: [
-      { time: "8:00 AM", what: "Breakfast (in council)" },
-      { time: "8:30 AM", what: "Roll call and council session 4" },
-      { time: "10:30 AM", what: "In-council break" },
-      { time: "11:00 AM", what: "Council session 5" },
-      { time: "12:00-1:00 PM", what: "Lunch break (batch 1)" },
-      { time: "1:00-2:00 PM", what: "Lunch break (batch 2)" },
-      { time: "2:00 PM", what: "Council session 6" },
-      { time: "4:00 PM", what: "In-council break" },
-      { time: "4:30 PM", what: "Councils out of session" },
-      { time: "4:45 PM", what: "Closing ceremony" },
-    ],
-  },
-];
+// The programme. While this list is empty the site shows "Schedule coming soon".
+// Fill it in like this when timings are confirmed:
+//   { day: "Day one", items: [{ time: "08:00", what: "Opening ceremony" }, ...] },
+export const schedule: { day: string; items: { time: string; what: string }[] }[] = [];
 
 // Photos from NMMUN 2023 used across the homepage. Swap files in /public/photos.
 export const photos = {

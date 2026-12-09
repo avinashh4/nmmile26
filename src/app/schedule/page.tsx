@@ -17,7 +17,7 @@ export default function SchedulePage() {
         }
         lede={
           schedule.length
-            ? "Two days at New Millennium School, Bahrain. Be at registration by 8:00 AM on Friday."
+            ? "Provisional timings. The final programme is emailed to every delegate the week before the conference."
             : undefined
         }
       />
