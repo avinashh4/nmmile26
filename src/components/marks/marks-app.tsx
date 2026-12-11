@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { Container } from "@/components/ui";
-import { getServerState, getState, signIn, signOut, subscribe, type State } from "@/lib/marks";
+import { codeInLink, getServerState, getState, signIn, signOut, subscribe, type State } from "@/lib/marks";
 import { Organiser } from "./organiser";
 import { Ranking } from "./ranking";
 import { ScoreSheet } from "./score-sheet";
@@ -36,7 +36,7 @@ export function MarksApp({ councils }: { councils: CouncilLook[] }) {
 }
 
 function SignIn({ notice }: { notice: string | null }) {
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(() => codeInLink() ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -54,7 +54,7 @@ function SignIn({ notice }: { notice: string | null }) {
         <h1 className="display text-[clamp(3.2rem,12vw,7rem)]">
           Directors&rsquo; <span className="text-laurel">desk.</span>
         </h1>
-        <p className="mt-5 text-lg text-ink-2">Mark the representatives in your council. Your code came from the secretariat.</p>
+        <p className="mt-5 text-lg text-ink-2">Mark the representatives in your council. Tap the link the secretariat sent you, or type your code here.</p>
         {notice && (
           <p role="status" className="mt-6 rounded-xl border-2 border-gold bg-paper-2 p-4 font-medium">
             {notice}

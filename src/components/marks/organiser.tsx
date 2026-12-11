@@ -3,20 +3,22 @@
 import { useState } from "react";
 import { Container } from "@/components/ui";
 import { awards, criteria } from "@/content/marking";
-import { awardsCsv, download, markCount, newCode, ranked, resultsCsv, signOut, standings, type Person, type State } from "@/lib/marks";
+import { awardsCsv, download, markCount, ranked, readLinks, resultsCsv, signOut, standings, type State } from "@/lib/marks";
+import { SendLinks } from "./links";
 import type { CouncilLook } from "./marks-app";
 import { Ranking } from "./ranking";
 import { Tabs } from "./tabs";
 
-type CodeBook = Record<string, string>;
-
-/** The secretariat: every council's progress and results, downloads, and directors' codes. */
+/** The secretariat: every council's progress and results, downloads, and directors' links. */
 export function Organiser({ s, councils }: { s: State; councils: CouncilLook[] }) {
-  const [tab, setTab] = useState<"results" | "codes">("results");
-  const [pick, setPick] = useState<string | null>(null);
-  // codes are only ever shown once, so they stay on screen here until you leave the page
-  const [codes, setCodes] = useState<CodeBook>({});
   const data = s.data!;
+  // until every director has been sent a link, that is the job to do
+  const [tab, setTab] = useState<"links" | "results">(() => {
+    const links = readLinks(data.me.id);
+    const waiting = data.people.some((p) => p.role === "director" && (links[p.id] ? !links[p.id].sent : !p.hasCode));
+    return waiting ? "links" : "results";
+  });
+  const [pick, setPick] = useState<string | null>(null);
   const mine = councils.filter((c) => data.people.some((p) => p.council === c.slug));
   const council = mine.find((c) => c.slug === pick);
 
@@ -43,14 +45,14 @@ export function Organiser({ s, councils }: { s: State; councils: CouncilLook[] }
             setPick(null);
           }}
           items={[
+            { key: "links", label: "Send links" },
             { key: "results", label: "Results" },
-            { key: "codes", label: "Directors' codes" },
           ]}
         />
       </div>
 
-      {tab === "codes" ? (
-        <Codes people={data.people} councils={mine} codes={codes} setCodes={setCodes} />
+      {tab === "links" ? (
+        <SendLinks me={data.me.id} people={data.people} councils={mine} />
       ) : council ? (
         <div className="mt-8">
           <button type="button" onClick={() => setPick(null)} className="min-h-11 font-semibold underline decoration-laurel decoration-2 underline-offset-4">
@@ -71,7 +73,7 @@ export function Organiser({ s, councils }: { s: State; councils: CouncilLook[] }
               Download all marks
             </button>
           </div>
-          <p className="mt-3 text-ink-2">Both open in Excel or Google Sheets. This page updates by itself every 20 seconds.</p>
+          <p className="mt-3 max-w-2xl text-ink-2">Both open in Excel or Google Sheets. The bars show how many representatives each director has finished. This page updates by itself every 20 seconds.</p>
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {mine.map((c) => (
               <CouncilCard
@@ -132,112 +134,5 @@ function CouncilCard({ s, c, onOpen }: { s: State; c: CouncilLook; onOpen: () =>
         Open {c.abbr} ranking
       </button>
     </section>
-  );
-}
-
-const pageUrl = () => `${window.location.origin}/directors`;
-
-function Codes({ people, councils, codes, setCodes }: { people: Person[]; councils: CouncilLook[]; codes: CodeBook; setCodes: (fn: (c: CodeBook) => CodeBook) => void }) {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState<string | null>(null);
-  const directors = people.filter((p) => p.role === "director");
-  const without = directors.filter((p) => !p.hasCode && !codes[p.id]);
-  const made = directors.filter((p) => codes[p.id]);
-  const abbr = (p: Person) => councils.find((c) => c.slug === p.council)?.abbr;
-
-  const make = async (list: Person[]) => {
-    setBusy(true);
-    setError(null);
-    setCopied(null);
-    for (const p of list) {
-      const r = await newCode(p.id);
-      if (!r.code) {
-        setError(r.error ?? "That did not work.");
-        break;
-      }
-      const code = r.code;
-      setCodes((c) => ({ ...c, [p.id]: code }));
-    }
-    setBusy(false);
-  };
-  const copy = async (id: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(id);
-    } catch {
-      window.prompt("Copy this:", text);
-    }
-  };
-  const message = (p: Person) => `NMMILE'26 marking for ${abbr(p)}. Hi ${p.name}, open ${pageUrl()} and enter your code: ${codes[p.id]}. Please keep it to yourself.`;
-
-  return (
-    <div className="mt-8">
-      <p className="max-w-2xl text-lg">
-        Each director has their own code. A code is shown once, right after you make it, so send it before leaving this page. If one gets lost, make a new one: the old one stops working and no marks are lost.
-      </p>
-      {error && (
-        <p role="alert" className="mt-4 font-semibold text-[#a3281b]">
-          {error}
-        </p>
-      )}
-      <div className="mt-5 flex flex-wrap gap-3">
-        {(busy || without.length > 0) && (
-          <button type="button" disabled={busy} onClick={() => void make(without)} className="h-12 rounded-full bg-laurel px-6 font-semibold text-paper hover:bg-laurel-2 disabled:opacity-50">
-            {busy ? "Making codes..." : `Make codes for ${without.length} ${without.length === 1 ? "director" : "directors"} without one`}
-          </button>
-        )}
-        {made.length > 1 && !busy && (
-          <button
-            type="button"
-            onClick={() => void copy("all", [`NMMILE'26 marking: ${pageUrl()}`, ...made.map((p) => `${abbr(p)}\t${p.name}\t${codes[p.id]}`)].join("\n"))}
-            className="h-12 rounded-full border-2 border-ink px-6 font-semibold hover:bg-ink hover:text-paper"
-          >
-            {copied === "all" ? "Copied" : "Copy the whole list"}
-          </button>
-        )}
-      </div>
-      <div className="mt-8 grid gap-4 lg:grid-cols-2">
-        {councils.map((c) => (
-          <section key={c.slug} className="rounded-2xl border-2 hairline bg-white/50 p-4 sm:p-5">
-            <h2 className="display text-3xl" style={{ color: c.color }}>
-              {c.abbr}
-            </h2>
-            <ul className="mt-3 space-y-4">
-              {directors
-                .filter((p) => p.council === c.slug)
-                .map((p) => {
-                  const has = p.hasCode || !!codes[p.id];
-                  return (
-                    <li key={p.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                      <span>
-                        <span className="block font-semibold">{p.name}</span>
-                        {codes[p.id] ? <span className="display text-3xl tracking-wider text-laurel">{codes[p.id]}</span> : <span className="text-ink-2">{has ? "Has a code" : "No code yet"}</span>}
-                      </span>
-                      <span className="flex gap-2">
-                        {codes[p.id] && (
-                          <button type="button" onClick={() => void copy(p.id, message(p))} className="h-11 rounded-full bg-laurel px-4 font-semibold text-paper hover:bg-laurel-2">
-                            {copied === p.id ? "Copied" : "Copy message"}
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          disabled={busy}
-                          onClick={() => {
-                            if (!has || window.confirm(`Make a new code for ${p.name}? Their current code stops working. Their marks are kept.`)) void make([p]);
-                          }}
-                          className="h-11 rounded-full border-2 border-ink/25 px-4 font-semibold hover:border-ink disabled:opacity-50"
-                        >
-                          {has ? "New code" : "Make code"}
-                        </button>
-                      </span>
-                    </li>
-                  );
-                })}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </div>
   );
 }

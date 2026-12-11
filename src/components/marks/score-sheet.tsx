@@ -32,6 +32,15 @@ export function ScoreSheet({ s, council }: { s: State; council: string }) {
 
   return (
     <div className="pt-6 pb-10">
+      <details className="mb-6 rounded-2xl border-2 hairline bg-white/50 px-4 sm:px-5">
+        <summary className="cursor-pointer py-3 font-semibold">How marking works</summary>
+        <ol className="max-w-3xl list-decimal space-y-1.5 pb-4 pl-7">
+          <li>Tap a representative, then tap a mark out of {MAX_MARK} for each criterion. Tap the same mark again to clear it.</li>
+          <li>There is no save button. The bar at the bottom says when everything is saved. If the wifi drops, marks wait on this device and send themselves later.</li>
+          <li>You can change any mark at any time, so start early and adjust as the sessions go on.</li>
+          <li>Mark everyone. Your marks are averaged with your co-director&rsquo;s, and Ranking shows who leads each award.</li>
+        </ol>
+      </details>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <p className="text-lg">
           <span className="display text-4xl text-laurel">{active.filter(finished).length}</span> of {active.length} fully marked by you

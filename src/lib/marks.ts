@@ -32,7 +32,7 @@ export type State = {
   notice: string | null;
 };
 
-const K = { session: "nmmile-marks-session", data: "nmmile-marks-data", pending: (id: string) => `nmmile-marks-unsent-${id}` };
+const K = { session: "nmmile-marks-session", data: "nmmile-marks-data", pending: (id: string) => `nmmile-marks-unsent-${id}`, links: (id: string) => `nmmile-marks-links-${id}` };
 
 const read = <T,>(key: string): T | null => {
   try {
@@ -97,6 +97,25 @@ const onStorage = (e: StorageEvent) => {
   if (e.key === K.session) start();
 };
 
+// A personal link carries the code after the #, the part browsers never send to the web server.
+export const codeInLink = () => window.location.hash.match(/^#([0-9a-z]{4}-?[0-9a-z]{4})$/i)?.[1] ?? null;
+const tidyLink = () => codeInLink() && window.history.replaceState(null, "", window.location.pathname);
+let opening = false;
+
+async function open() {
+  const code = codeInLink();
+  if (!code) return start();
+  if (opening) return;
+  opening = true;
+  set({ ready: false });
+  const problem = await signIn(code);
+  opening = false;
+  if (!problem) return;
+  start();
+  // someone already signed in here just carries on
+  if (!state.session) set({ notice: problem });
+}
+
 function start() {
   const session = read<Session>(K.session);
   const data = session ? read<Data>(K.data) : null;
@@ -114,7 +133,8 @@ function start() {
 
 export function subscribe(cb: () => void) {
   if (listeners.size === 0) {
-    queueMicrotask(start);
+    queueMicrotask(open);
+    window.addEventListener("hashchange", open);
     window.addEventListener("online", onWake);
     window.addEventListener("focus", onWake);
     window.addEventListener("storage", onStorage);
@@ -124,6 +144,7 @@ export function subscribe(cb: () => void) {
   return () => {
     listeners.delete(cb);
     if (listeners.size === 0) {
+      window.removeEventListener("hashchange", open);
       window.removeEventListener("online", onWake);
       window.removeEventListener("focus", onWake);
       window.removeEventListener("storage", onStorage);
@@ -142,7 +163,7 @@ function signedOut(notice: string | null) {
 }
 
 const isSignedOut = (e: unknown) => e instanceof Refused && e.message === "signed_out";
-const SIGN_IN_AGAIN = "Your sign-in has ended. Enter your code again. Any unsent marks are still on this device.";
+const SIGN_IN_AGAIN = "Your sign-in has ended. Tap your link again or enter your code. Any unsent marks are still on this device.";
 
 export async function load() {
   const { session } = state;
@@ -166,13 +187,16 @@ export async function load() {
 export async function signIn(code: string): Promise<string | null> {
   try {
     const session = await rpc<Session>("marks_sign_in", { code });
+    tidyLink();
     write(K.session, session);
     set({ notice: null });
     start();
     return null;
   } catch (e) {
+    // on bad wifi the code stays in the link, so a refresh tries again
+    if (e instanceof Refused) tidyLink();
     return e instanceof Refused
-      ? "That code did not work. Check it and try again, or ask the secretariat for a new one."
+      ? "That code did not work. Check it and try again, or ask the secretariat for a new link."
       : "Could not reach the server. Check the wifi and try again.";
   }
 }
@@ -185,9 +209,15 @@ export async function signOut() {
   const unsent = Object.keys(state.pending).length;
   if (unsent && !window.confirm(`${unsent} ${unsent === 1 ? "change has" : "changes have"} not been sent yet. Sign out and lose ${unsent === 1 ? "it" : "them"}?`)) return;
   write(K.pending(session.id), null);
+  write(K.links(session.id), null);
   signedOut(null);
   rpc("marks_sign_out", { token: session.token }).catch(() => {});
 }
+
+/** Links the secretariat made on this device. Kept until they sign out, so closing the page loses nothing. */
+export type Links = Record<string, { code: string; sent: boolean }>;
+export const readLinks = (id: string) => read<Links>(K.links(id)) ?? {};
+export const writeLinks = (id: string, links: Links) => write(K.links(id), links);
 
 const keep = (id: string, change: (p: Record<string, Edit>) => void) => {
   // storage first: another tab may have added marks since
