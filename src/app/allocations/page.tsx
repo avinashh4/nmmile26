@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FindMe } from "@/components/find-me";
 import { PdfViewer } from "@/components/pdf-viewer";
 import { Container, PageHead } from "@/components/ui";
 import { councils } from "@/content/councils";
@@ -22,10 +23,16 @@ export default function AllocationsPage() {
             Who&rsquo;s in <span className="text-laurel">the room.</span>
           </>
         }
-        lede={pdf ? "Every council in one document. Looking for just yours? Pick your council below." : undefined}
+        lede={pdf ? "Type your name to see where you sit, or open the full list below." : undefined}
       />
 
       <Container>
+        {released.length > 0 && (
+          <div className="fade-up mb-14" style={{ ["--d" as string]: "0.35s" }}>
+            <FindMe councils={released.map(({ slug, abbr, name, color, logo, guideUrl }) => ({ slug, abbr, name, color, logo, guideUrl }))} />
+          </div>
+        )}
+
         {released.length > 0 && (
           <div className="fade-up mb-14" style={{ ["--d" as string]: "0.45s" }}>
             <p className="text-sm font-semibold text-ink-3">Just your council</p>
