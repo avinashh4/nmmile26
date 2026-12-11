@@ -17,7 +17,7 @@ export function Footer() {
         <div>
           <p className="mb-4 text-sm font-medium text-paper/50">Pages</p>
           <ul className="space-y-2">
-            {[{ href: "/", label: "Home" }, ...nav, { href: "/register", label: "Register" }].map((n) => (
+            {[{ href: "/", label: "Home" }, ...nav, { href: "/register", label: "Register" }, { href: "/directors", label: "Directors" }].map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="text-lg text-paper/85 transition-colors hover:text-gold">
                   {n.label}
