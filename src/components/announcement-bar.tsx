@@ -13,7 +13,7 @@ import { site } from "@/content/site";
 export function AnnouncementBar() {
   const pathname = usePathname();
   const a = site.announcement;
-  if (!a || pathname.startsWith(a.href) || pathname.endsWith(a.href) || pathname.startsWith("/directors")) return null;
+  if (!a || pathname.startsWith(a.href) || pathname.endsWith(a.href) || pathname.startsWith("/directors") || pathname.startsWith("/juris")) return null;
 
   // one run of phrases, repeated so it is wider than any screen; drawn twice so the loop is seamless
   const run = Array.from({ length: 4 }, () => a.messages).flat();

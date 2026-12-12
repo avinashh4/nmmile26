@@ -18,7 +18,7 @@ export function AllocationsPopup() {
   const ref = useRef<HTMLDialogElement>(null);
   const p = site.popup;
   // never over the page it links to, or over directors while they are marking
-  const onTarget = !!p && (pathname.startsWith(p.href) || pathname.startsWith("/directors"));
+  const onTarget = !!p && (pathname.startsWith(p.href) || pathname.startsWith("/directors") || pathname.startsWith("/juris"));
 
   useEffect(() => {
     const dialog = ref.current;
