@@ -13,14 +13,19 @@ const KEY = "sb_publishable_-cPhi3wYgdvQLHEsybqP2g_pHH_2wJl";
 export type Field = Criterion | "note";
 export type Person = { id: string; name: string; council: string | null; role: "director" | "organiser"; hasCode: boolean };
 export type Rep = { id: string; council: string; n: number; name: string; allocation: string; active: boolean };
+export type AwardKey = "total" | Criterion;
 export type Mark = { rep: string; person: string; note: string } & Record<Criterion, number | null>;
+type Awards = {
+  awards: { council: string; award: AwardKey; rep: string; person: string }[];
+  finals: { council: string; person: string; at: number }[]; // councils that have confirmed
+};
 type Data = {
   now: number;
   me: { id: string; name: string; role: "director" | "organiser"; council: string | null };
   people: Person[];
   reps: Rep[];
   marks: Mark[];
-};
+} & Partial<Awards>; // data kept on a device from before there were final awards has none
 type Edit = { rep: string; field: Field; value: number | string | null; at: number };
 type Session = { token: string; id: string };
 export type State = {
@@ -320,6 +325,9 @@ async function flush(): Promise<void> {
 const words: Record<string, string> = {
   not_allowed: "You can only change your own council.",
   name_needed: "A name is needed.",
+  already_final: "Your co-director has just confirmed the awards. Press Change the awards if something is wrong.",
+  awards_changed: "Your co-director has just changed a winner. Check the choices below, then confirm again.",
+  awards_missing: "Choose a winner for all four awards first.",
 };
 const explain = (e: unknown) => (e instanceof Refused ? (words[e.message] ?? "That was refused. Refresh and try again.") : "Could not reach the server. Check the wifi and try again.");
 
@@ -343,6 +351,42 @@ export async function newCode(person: string): Promise<{ code?: string; error?: 
     return { error: explain(e) };
   }
 }
+
+// ─── final awards ───
+
+/** Runs one change to the awards and shows what the database now holds for this council. */
+async function changeAwards(fn: string, args: Record<string, unknown>): Promise<string | null> {
+  const { session } = state;
+  if (!session) return SIGN_IN_AGAIN;
+  try {
+    const now = await rpc<Awards>(fn, { token: session.token, ...args });
+    if (state.session?.token !== session.token || !state.data) return null;
+    saves++; // a load that started before this must not bring the old choices back
+    const data = { ...state.data, ...now };
+    write(K.data, data);
+    set({ data });
+    return null;
+  } catch (e) {
+    if (isSignedOut(e)) {
+      if (state.session?.token === session.token) signedOut(SIGN_IN_AGAIN);
+      return SIGN_IN_AGAIN;
+    }
+    if (e instanceof Refused) await load();
+    return explain(e);
+  }
+}
+
+export const pickAward = (award: AwardKey, rep: string | null) => changeAwards("marks_pick_award", { award_key: award, rep_id: rep });
+export const reopenAwards = () => changeAwards("marks_reopen_awards", {});
+/** Sends the winners as shown on screen, so nobody confirms a choice they have not seen. */
+export const confirmAwards = () =>
+  changeAwards("marks_confirm_awards", { picks: Object.fromEntries((state.data?.awards ?? []).filter((a) => a.council === state.data?.me.council).map((a) => [a.award, a.rep])) });
+
+export const finalFor = (s: State, council: string) => s.data?.finals?.find((f) => f.council === council) ?? null;
+export const winner = (s: State, council: string, award: AwardKey): Rep | null => {
+  const pick = s.data?.awards?.find((a) => a.council === council && a.award === award);
+  return (pick && s.data?.reps.find((r) => r.id === pick.rep)) ?? null;
+};
 
 // ─── reading marks ───
 
@@ -447,6 +491,21 @@ export function awardsCsv(s: State, councils: { slug: string; abbr: string }[]) 
   for (const c of councils) {
     const list = standings(s, c.slug);
     for (const a of awards) for (const r of ranked(list, a.by).filter((o) => o.place <= 3)) rows.push([c.abbr, a.name, r.place, r.x.rep.name, r.x.rep.allocation, r.value]);
+  }
+  return csv(rows);
+}
+
+export function finalCsv(s: State, councils: { slug: string; abbr: string }[]) {
+  const rows: (string | number | null)[][] = [["Council", "Award", "Winner", "Allocation", "Status", "Points", "Highest on points"]];
+  for (const c of councils) {
+    const list = standings(s, c.slug);
+    const status = finalFor(s, c.slug) ? "Confirmed" : "Not confirmed yet";
+    for (const a of awards) {
+      const rep = winner(s, c.slug, a.by);
+      const x = list.find((o) => o.rep.id === rep?.id);
+      const top = ranked(list, a.by).filter((r) => r.place === 1);
+      rows.push([c.abbr, a.name, rep?.name ?? "", rep?.allocation ?? "", status, x ? valueFor(x, a.by) : null, top.map((r) => r.x.rep.name).join(", ")]);
+    }
   }
   return csv(rows);
 }

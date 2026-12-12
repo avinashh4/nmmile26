@@ -39,6 +39,7 @@ export function ScoreSheet({ s, council }: { s: State; council: string }) {
           <li>There is no save button. The bar at the bottom says when everything is saved. If the wifi drops, marks wait on this device and send themselves later.</li>
           <li>You can change any mark at any time, so start early and adjust as the sessions go on.</li>
           <li>Mark everyone. Your marks are averaged with your co-director&rsquo;s, and Ranking shows who leads each award.</li>
+          <li>When marking is done, open Final awards, choose the four winners and confirm.</li>
         </ol>
       </details>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">

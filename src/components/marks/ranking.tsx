@@ -26,7 +26,7 @@ export function Ranking({ s, council }: { s: State; council: string }) {
           return (
             <div key={a.name} className="rounded-2xl border-2 hairline bg-white/50 p-4">
               <p className="leading-snug font-semibold">{a.name}</p>
-              {tied && <p className="mt-1 font-semibold text-[#a3281b]">Tie for first, please decide</p>}
+              {tied && <p className="mt-1 font-semibold text-[#a3281b]">Tie for first, directors decide in Final awards</p>}
               <ol className="mt-3 space-y-2">
                 {top.map((r) => (
                   <li key={r.x.rep.id} className="flex items-baseline gap-2.5">

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { Container } from "@/components/ui";
 import { codeInLink, getServerState, getState, signIn, signOut, subscribe, type State } from "@/lib/marks";
+import { FinalAwards } from "./final-awards";
 import { Organiser } from "./organiser";
 import { Ranking } from "./ranking";
 import { ScoreSheet } from "./score-sheet";
@@ -95,7 +96,7 @@ function SignIn({ notice }: { notice: string | null }) {
 }
 
 function Director({ s, councils }: { s: State; councils: CouncilLook[] }) {
-  const [tab, setTab] = useState<"mark" | "ranking">("mark");
+  const [tab, setTab] = useState<"mark" | "ranking" | "awards">("mark");
   const me = s.data!.me;
   const council = councils.find((c) => c.slug === me.council) ?? { slug: me.council ?? "", abbr: (me.council ?? "").toUpperCase(), color: "#4e6634" };
 
@@ -124,10 +125,13 @@ function Director({ s, councils }: { s: State; councils: CouncilLook[] }) {
           items={[
             { key: "mark", label: "Mark" },
             { key: "ranking", label: "Ranking" },
+            { key: "awards", label: "Final awards" },
           ]}
         />
         {tab === "mark" ? (
           <ScoreSheet s={s} council={council.slug} />
+        ) : tab === "awards" ? (
+          <FinalAwards s={s} council={council.slug} />
         ) : (
           <div className="pt-6 pb-10">
             <Ranking s={s} council={council.slug} />

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Container } from "@/components/ui";
 import { awards, criteria } from "@/content/marking";
-import { awardsCsv, download, markCount, ranked, readLinks, resultsCsv, signOut, standings, type State } from "@/lib/marks";
+import { awardsCsv, download, finalCsv, finalFor, markCount, ranked, readLinks, resultsCsv, signOut, standings, winner, type State } from "@/lib/marks";
+import { ConfirmedAwards } from "./final-awards";
 import { SendLinks } from "./links";
 import type { CouncilLook } from "./marks-app";
 import { Ranking } from "./ranking";
@@ -21,6 +22,7 @@ export function Organiser({ s, councils }: { s: State; councils: CouncilLook[] }
   const [pick, setPick] = useState<string | null>(null);
   const mine = councils.filter((c) => data.people.some((p) => p.council === c.slug));
   const council = mine.find((c) => c.slug === pick);
+  const confirmed = mine.filter((c) => finalFor(s, c.slug)).length;
 
   return (
     <Container className="min-h-[70vh] pt-8 pb-16">
@@ -61,19 +63,30 @@ export function Organiser({ s, councils }: { s: State; councils: CouncilLook[] }
           <h2 className="display mt-2 mb-6 text-5xl" style={{ color: council.color }}>
             {council.abbr}
           </h2>
+          {finalFor(s, council.slug) && (
+            <div className="mb-8">
+              <ConfirmedAwards s={s} council={council.slug} />
+            </div>
+          )}
           <Ranking s={s} council={council.slug} />
         </div>
       ) : (
         <>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" onClick={() => download("NMMILE26-award-leaders.csv", awardsCsv(s, mine))} className="h-12 rounded-full bg-laurel px-6 font-semibold text-paper hover:bg-laurel-2">
-              Download award leaders
+          <p className="mt-8 text-lg" role="status">
+            <span className="display text-4xl text-laurel">{confirmed}</span> of {mine.length} councils have confirmed their final awards
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <button type="button" onClick={() => download("NMMILE26-final-awards.csv", finalCsv(s, mine))} className="h-12 rounded-full bg-laurel px-6 font-semibold text-paper hover:bg-laurel-2">
+              Download final awards
+            </button>
+            <button type="button" onClick={() => download("NMMILE26-points-leaders.csv", awardsCsv(s, mine))} className="h-12 rounded-full border-2 border-ink px-6 font-semibold hover:bg-ink hover:text-paper">
+              Download points leaders
             </button>
             <button type="button" onClick={() => download("NMMILE26-all-marks.csv", resultsCsv(s, mine))} className="h-12 rounded-full border-2 border-ink px-6 font-semibold hover:bg-ink hover:text-paper">
               Download all marks
             </button>
           </div>
-          <p className="mt-3 max-w-2xl text-ink-2">Both open in Excel or Google Sheets. The bars show how many representatives each director has finished. This page updates by itself every 20 seconds.</p>
+          <p className="mt-3 max-w-2xl text-ink-2">They open in Excel or Google Sheets. The bars show how many representatives each director has finished. This page updates by itself every 20 seconds.</p>
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {mine.map((c) => (
               <CouncilCard
@@ -96,6 +109,7 @@ export function Organiser({ s, councils }: { s: State; councils: CouncilLook[] }
 function CouncilCard({ s, c, onOpen }: { s: State; c: CouncilLook; onOpen: () => void }) {
   const list = standings(s, c.slug);
   const directors = s.data!.people.filter((p) => p.council === c.slug);
+  const final = !!finalFor(s, c.slug);
   return (
     <section className="flex flex-col overflow-hidden rounded-2xl border-2 hairline bg-white/50">
       <h2 className="display px-5 py-3 text-3xl text-paper" style={{ background: c.color }}>
@@ -119,13 +133,14 @@ function CouncilCard({ s, c, onOpen }: { s: State; c: CouncilLook; onOpen: () =>
           );
         })}
       </div>
-      <dl className="mt-4 space-y-2 border-t-2 hairline px-5 pt-4 text-[0.95rem]">
+      <p className={`mt-4 border-t-2 hairline px-5 pt-4 font-semibold ${final ? "text-laurel" : "text-ink-2"}`}>{final ? "Final awards confirmed" : "Not confirmed, leading on points:"}</p>
+      <dl className="space-y-2 px-5 pt-2 text-[0.95rem]">
         {awards.map((a) => {
           const first = ranked(list, a.by).filter((r) => r.place === 1);
           return (
             <div key={a.name}>
               <dt className="text-ink-2">{a.name}</dt>
-              <dd className="font-semibold">{first.length === 0 ? "No marks yet" : first.length > 1 ? `Tie between ${first.length}` : first[0].x.rep.name}</dd>
+              <dd className="font-semibold">{final ? winner(s, c.slug, a.by)?.name : first.length === 0 ? "No marks yet" : first.length > 1 ? `Tie between ${first.length}` : first[0].x.rep.name}</dd>
             </div>
           );
         })}
